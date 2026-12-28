@@ -112,7 +112,7 @@ function settings(D) {
   return `<div class="box form">${Object.entries(LABELS).map(([k, l]) => `<label>${l} (₹)<input type="number" min="0" data-c="${k}" value="${D.charges[k]}"></label>`).join("")}<label>WhatsApp number with 91<input data-wa inputmode="numeric" placeholder="91XXXXXXXXXX" value="${esc(D.wa)}"></label></div><button class="small del" data-reset>Reset everything to sample data</button>`;
 }
 function render() {
-  if (!inside) { $("#app").innerHTML = `<form class="login" id="login"><h1>Admin</h1><p class="note">Demo sign-in: password <b>demo</b>. This is not real security.</p><input type="password" id="pw" aria-label="Password" placeholder="Password"><button class="btn btn-dark">Sign in</button></form>`; return; }
+  if (!inside) { $("#app").innerHTML = `<form class="login" id="login"><h1>Admin</h1><p class="note">Demo: type anything as the password to open.</p><input type="password" id="pw" aria-label="Password" placeholder="Password"><button class="btn btn-dark">Sign in</button></form>`; return; }
   const D = UP.load();
   const body = { bookings: () => bookings(), products: () => products(D), offers: () => offers(D), screens: () => screens(D), settings: () => settings(D) }[tab]();
   const y = scrollY;
@@ -124,7 +124,7 @@ const close = () => { edit = draft = null; render(); };
 
 document.addEventListener("submit", e => {
   e.preventDefault();
-  if (e.target.id === "login") { if ($("#pw").value === "demo") { inside = true; sessionStorage.setItem("up1_admin", "1"); render(); } else toast("Wrong password"); return; }
+  if (e.target.id === "login") { if ($("#pw").value.trim()) { inside = true; sessionStorage.setItem("up1_admin", "1"); render(); } else toast("Type anything to open"); return; }
   const p = { ...draft, name: draft.name.trim(), price: Math.round(+draft.price) || 0 };
   if (!p.name || p.price < 1) return toast("Enter a name and a price");
   if (edit === "new" && !p.img) return toast("Upload a photo of the product");
