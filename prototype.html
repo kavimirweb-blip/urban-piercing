@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Urban Piercing app preview</title>
+<style>
+body{margin:0;background:#efe9eb;font:15px/1.5 system-ui,sans-serif;color:#1d2233;display:flex;gap:48px;justify-content:center;align-items:center;min-height:100vh}
+.phone{width:390px;height:844px;border:11px solid #15121a;border-radius:54px;overflow:hidden;position:relative;background:#2b0f19;box-shadow:0 30px 70px -20px rgba(40,10,25,.5);flex:none}
+.phone:before{content:'';position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:28px;border-radius:20px;background:#000;z-index:2}
+iframe{width:100%;height:100%;border:0}
+aside{width:280px;padding:20px 0}
+h1{font:400 30px Georgia,serif;margin:0 0 6px;color:#7a1f3d}
+p{margin:0 0 10px}
+button,a{display:block;width:100%;text-align:left;border:1px solid #ddd3d7;background:#fff;border-radius:10px;padding:8px 12px;margin-top:6px;cursor:pointer;font:inherit;color:inherit;text-decoration:none;box-sizing:border-box}
+button[aria-pressed=true]{background:#2b0f19;color:#fff;border-color:#2b0f19}
+@media(max-height:900px){.phone{zoom:.82}}
+@media(max-height:720px){.phone{zoom:.68}}
+@media(max-width:760px){body{display:block;padding:20px}.phone{margin:0 auto;zoom:.8}aside{width:auto}}
+</style>
+</head>
+<body>
+<script>if (innerWidth <= 760) location.replace("app/")</script>
+<div class="phone"><iframe id="f" title="Urban Piercing app" src="app/index.html?frame=1#splash"></iframe></div>
+<aside><h1>Urban Piercing app</h1><p>Tap inside the phone, or jump to a screen.</p><div id="j"></div><a href="admin/" target="_blank">Admin panel</a></aside>
+<script>
+const list = [["Start","splash"],["Welcome","welcome/0"],["Sign in","login"],["Home","home"],["Categories","services"],["Product","item/p03"],["Cart","cart"],["Checkout","slot"],["Booking tracking","booking"],["My bookings","bookings"],["Account","account"],["Representative view",null]];
+const f = document.getElementById("f");
+list.forEach(([name, hash], i) => {
+  const b = document.createElement("button");
+  b.textContent = name; b.setAttribute("aria-pressed", i === 0);
+  b.onclick = () => {
+    f.src = hash === null ? "partner/index.html?frame=1&n=" + Date.now() : "app/index.html?frame=1&n=" + Date.now() + "#" + hash;
+    document.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  };
+  document.getElementById("j").appendChild(b);
+});
+</script>
+</body>
+</html>

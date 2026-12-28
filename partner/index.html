@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Urban Piercing representative (demo)</title>
+<meta name="theme-color" content="#2b0f19">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="../app/app.css">
+<style>html.frame body{padding-top:40px;background-image:linear-gradient(var(--wine) 40px,transparent 40px)}html.frame ::-webkit-scrollbar{display:none}</style>
+</head>
+<body>
+<div class="phone bare" id="view"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../assets/data.js"></script>
+<script>if (location.search.includes("frame")) document.documentElement.classList.add("frame");</script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), { esc, rs } = UP;
+let inside = sessionStorage.getItem("up1_rep") === "1", tab = "open", t;
+const toast = m => { const e = $("#toast"); e.textContent = m; e.classList.add("on"); clearTimeout(t); t = setTimeout(() => e.classList.remove("on"), 2800); };
+const patch = (id, p) => { const all = UP.bookings(), b = all.find(x => x.id === id); if (b) Object.assign(b, p); UP.saveBookings(all); render(); };
+function card(b) {
+  const id = esc(b.id);
+  const act = b.status === "Confirmed" ? `<button class="primary full" data-way="${id}">I am on the way</button>`
+    : b.status === "On the way" ? `<label class="field">Start code from the customer<input inputmode="numeric" maxlength="4" id="c-${id}"></label><button class="primary full" data-start="${id}" style="margin-top:8px">Start visit</button>`
+    : b.status === "Started" ? `<button class="primary full" data-done="${id}">Collected ${rs(b.total)} · Mark done</button>` : "";
+  const link = 'class="ghost" style="display:grid;place-items:center;text-decoration:none;flex:1"';
+  return `<div class="card"><span class="pill ${esc(b.status)}">${esc(b.status)}</span><b>${esc(b.date)} · ${esc(b.time)}</b><br>${esc(b.what)}<br><br><b>${esc(b.name)}</b><br>${esc(b.address)}, ${esc(b.city)}<br><br><b>${rs(b.total)}</b> to collect
+    <div style="display:flex;gap:8px;margin:12px 0"><a ${link} href="tel:+91${esc(b.phone)}">Call</a><a ${link} target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address + ", " + b.city)}">Directions</a></div>${act}</div>`;
+}
+function render() {
+  if (!inside) { $("#view").innerHTML = `<form class="pad" id="login"><h2>Representative login</h2><p class="mute">Demo PIN: 1111. This is not real security.</p><label class="field">PIN<input type="password" inputmode="numeric" id="pin"></label><button class="primary full" style="margin-top:12px">Log in</button></form>`; return; }
+  const all = UP.bookings().filter(b => tab === "open" ? ["Confirmed", "On the way", "Started"].includes(b.status) : b.status === "Done").sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  $("#view").innerHTML = `<div class="head"><div class="loc"><span><b>My visits</b><small>Representative view (demo)</small></span></div></div><div class="chips">${[["open", "To do"], ["done", "Done"]].map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${l}</button>`).join("")}</div><div class="pad" style="padding-top:2px">${all.map(card).join("") || `<p class="mute center" style="margin-top:40px">No visits here. A booking appears after the admin sets it to Confirmed.</p>`}</div>`;
+}
+document.addEventListener("submit", e => { e.preventDefault(); if ($("#pin").value === "1111") { inside = true; sessionStorage.setItem("up1_rep", "1"); render(); } else toast("Wrong PIN"); });
+document.addEventListener("click", e => {
+  const d = e.target.closest("button")?.dataset; if (!d) return;
+  if (d.tab) { tab = d.tab; render(); }
+  if (d.way) patch(d.way, { status: "On the way" });
+  if (d.start) { const b = UP.bookings().find(x => x.id === d.start); if (b && $("#c-" + CSS.escape(d.start)).value === b.code) patch(d.start, { status: "Started" }); else toast("Code does not match"); }
+  if (d.done) patch(d.done, { status: "Done" });
+});
+addEventListener("storage", () => { if (document.activeElement?.tagName !== "INPUT") render(); });
+render();
+})();
+</script>
+</body>
+</html>

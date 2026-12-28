@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Urban Piercing: at-home piercing, cleaning and jewellery repair in Delhi NCR</title>
+<meta name="description" content="Piercing at your doorstep for men, women and children, gold and silver cleaning, and jewellery repair done in front of you. Delhi NCR.">
+<meta name="theme-color" content="#2b0f19">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+/* Brief: at-home piercing + cleaning + repair, Delhi NCR families. Calm, intimate, trustworthy.
+   One idea: the jeweller's tray arrives at your door and everything happens in front of you. */
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+.wrap{width:min(1180px,100% - 40px);margin:auto}
+header{position:fixed;inset:0 0 auto;z-index:20;color:var(--ivory);transition:background .35s}
+header.solid{background:rgba(43,15,25,.94);backdrop-filter:blur(10px)}
+header .wrap{display:flex;align-items:center;gap:28px;height:74px}
+.logo{font-family:var(--serif);font-size:25px;line-height:1;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo i{width:13px;height:13px;border-radius:50%;border:2.5px solid var(--gold-l);box-shadow:0 0 0 4px rgba(227,199,147,.18)}
+header nav{margin-left:auto;display:flex;gap:28px;font-size:13.5px}
+header nav a{text-decoration:none;opacity:.85}header nav a:hover{opacity:1;color:var(--gold-l)}
+.wa-ico{width:42px;height:42px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;color:#fff;flex:none}
+.hero{background:radial-gradient(120% 90% at 70% 30%,#4a1c2c,var(--wine) 55%,#1a080f);color:var(--ivory);min-height:100svh;display:grid;align-items:center;padding:110px 0 50px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,92px);margin:18px 0 22px}
+.hero h1 em{color:var(--gold-l);white-space:nowrap}
+.hero p{max-width:45ch;opacity:.82}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:34px;font-size:13px;opacity:.75;list-style:none}
+.facts li::before{content:"◦ ";color:var(--gold-l)}
+.tray{position:relative}
+.tray img{width:100%;aspect-ratio:4/3;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);scale:1.12;animation:settle 1.6s var(--ease) both}
+@keyframes settle{from{scale:1.22}}
+.tray figcaption{position:absolute;right:0;bottom:0;font-size:11px;opacity:.55;letter-spacing:.1em;text-transform:uppercase}
+section{padding:104px 0}
+h2{font-size:clamp(36px,4.6vw,62px);margin-top:12px}
+.lead{color:var(--mute);max-width:54ch;margin-top:16px}
+/* services as ruled ledger */
+.ledger{margin-top:54px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1.15fr 1.4fr auto;gap:30px;padding:34px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row h3{font-size:clamp(28px,3vw,40px)}
+.row p{color:var(--mute);font-size:15px}
+.row .price{text-align:right;font-family:var(--serif);font-size:28px;white-space:nowrap}
+.row .price small{display:block;font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+/* pieces */
+#pieces{background:var(--paper)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.spots{display:flex;gap:4px 26px;flex-wrap:wrap;margin:44px 0 18px;border-bottom:1px solid var(--line)}
+.spots button{font-family:var(--serif);font-size:clamp(21px,2.6vw,30px);color:var(--mute);padding:6px 0 10px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.spots button[aria-pressed=true]{color:var(--ink);border-color:var(--gold);font-style:italic}
+.metals{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.metals button{border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:13px;min-height:38px}
+.metals button[aria-pressed=true]{background:var(--wine);color:var(--ivory);border-color:var(--wine)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 18px}
+.piece figure{overflow:hidden;border-radius:160px 160px 6px 6px;background:#d8cec4}
+.piece img{aspect-ratio:1;width:100%;object-fit:cover;transition:scale .7s var(--ease)}
+.piece:hover img{scale:1.08}
+.piece h3{font-size:22px;margin-top:14px}
+.piece .m{font-size:12px;color:var(--mute)}
+.piece .p{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-weight:700}
+.note{margin-top:34px;font-size:13px;color:var(--mute)}
+/* repair */
+.repair{background:#1d0a11;color:var(--ivory);padding:0;display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch}
+.repair>img{width:100%;height:100%;object-fit:cover;min-height:380px}
+.repair>div{padding:96px clamp(20px,6vw,90px)}
+.repair .lead{color:rgba(247,242,234,.75)}
+.repair h2 em{color:var(--gold-l)}
+.repair ul{list-style:none;margin-top:34px}
+.repair li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(247,242,234,.14);font-size:15px}
+.repair li b{font-weight:600;color:var(--gold-l);white-space:nowrap}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--gold);padding:28px 24px 0 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--ivory);border:2px solid var(--gold)}
+.steps li::after{content:counter(s,upper-roman);display:block;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:22px;order:-1;position:absolute;top:14px;right:18px}
+.steps h3{font-size:27px;margin-bottom:8px}
+.steps p{font-size:14.5px;color:var(--mute)}
+.safe{background:#eadfce}
+.safe .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:70px}
+.safe ul{list-style:none}
+.safe li{padding:20px 0;border-bottom:1px solid var(--line)}
+.safe li strong{font-family:var(--serif);font-size:26px;font-weight:600;display:block}
+.safe li span{font-size:14.5px;color:#5d4d50}
+.faq .wrap{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font-family:var(--serif);font-size:24px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 22px;color:var(--mute);font-size:15px}
+.get{background:var(--wine);color:var(--ivory);text-align:center}
+.get h2 em{color:var(--gold-l)}
+.get p{max-width:48ch;margin:18px auto 0;opacity:.8}
+.get .cta{justify-content:center}
+.store{background:#000;color:#fff;border-radius:12px;min-height:56px;padding:0 22px;text-align:left;line-height:1.15;border:1px solid rgba(255,255,255,.35)}
+.store small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.store b{font-size:18px}
+footer{background:#1a080f;color:rgba(247,242,234,.7);padding:60px 0 110px;font-size:13.5px;overflow:hidden}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.giant{font-family:var(--serif);font-size:13.2vw;line-height:1;text-align:center;color:#3b1723;white-space:nowrap;margin-top:30px}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media (max-width:900px){
+ header nav{display:none}header .wa-ico{margin-left:auto}
+ .hero .wrap{grid-template-columns:minmax(0,1fr);gap:8px}.tray{order:-1}.tray img{aspect-ratio:8/5}.tray figcaption{display:none}.hero{padding-top:84px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+ section{padding:72px 0}
+ .row{grid-template-columns:1fr auto;gap:8px 16px}.row p{grid-column:1/-1;order:3}
+ .repair{grid-template-columns:minmax(0,1fr);padding:0}.repair>div{padding:60px 20px}.repair>img{min-height:0;aspect-ratio:4/3}
+ .steps{grid-template-columns:1fr 1fr;gap:34px 0}
+ .safe .wrap{grid-template-columns:minmax(0,1fr);gap:30px}
+ .spots{flex-wrap:nowrap;overflow-x:auto;gap:22px;scrollbar-width:none}.spots button{white-space:nowrap}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.piece h3{font-size:19px}.piece .m{font-size:11px}}
+</style>
+</head>
+<body>
+<header id="top-bar"><div class="wrap">
+ <a class="logo" href="#top"><i></i>Urban Piercing</a>
+ <nav><a href="#services">Services</a><a href="#pieces">Pieces</a><a href="#repair">Repair</a><a href="#visit">The visit</a><a href="#faq">Questions</a></nav>
+ <a class="wa-ico" data-wa href="#" aria-label="Chat on WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg></a>
+</div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.3a8.3 8.3 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.3 8.3 0 1 1 12 20.3Zm4.6-6.2c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.8 6.8 0 0 1-3.4-3c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.7-.7Z"/></symbol></svg>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <p class="eyebrow">At your door · Delhi NCR</p>
+  <h1>Piercing, done<br>where you feel <em>at home.</em></h1>
+  <p>Our representative comes to you to pierce ears, nose and more for men, women and children. We also clean gold and silver and repair jewellery while you watch.</p>
+  <div class="cta">
+   <button class="btn store" data-store type="button"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path fill="#fff" d="M2 1.5 20 12 2 22.500Z"/></svg><span><small>Book in our app</small><b>Download the app</b></span></button>
+   <a class="btn btn-line" data-wa href="#"><svg width="20" height="20" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>WhatsApp us</a>
+  </div>
+  <ul class="facts"><li>New sterile needle or stud</li><li>Parent present for children</li><li>Pay at the visit</li></ul>
+ </div>
+ <figure class="tray"><img src="assets/img/hero.webp" width="1600" height="1200" alt="Gold and silver piercing jewellery on dark velvet"><figcaption>Sample artwork</figcaption></figure>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <p class="eyebrow">What we do</p>
+ <h2>Three services,<br>one <em>doorstep.</em></h2>
+ <div class="ledger">
+  <div class="row"><h3>Piercing at home</h3><p>Earlobe, cartilage, nose, eyebrow, lip and belly. Children are pierced on earlobes and nose only, with a parent or guardian beside them.</p><div class="price"><small>Visit charge · sample</small><span data-c="visit">₹199</span></div></div>
+  <div class="row"><h3>Gold and silver cleaning</h3><p>Rings, chains, payal and earrings cleaned at your table. Nothing is carried away.</p><div class="price"><small>From · sample</small><span data-c="cleanSilver">₹199</span></div></div>
+  <div class="row"><h3>Jewellery repair</h3><p>Broken chain, loose clasp, snapped mala or a shaky stone, fixed at home in front of you.</p><div class="price"><small>From · sample</small><span data-c="clasp">₹149</span></div></div>
+ </div>
+</div></section>
+
+<section id="pieces"><div class="wrap">
+ <div class="head"><div><p class="eyebrow"><span id="count">24</span> pieces</p><h2>Choose where,<br>then choose <em>what.</em></h2></div><p class="lead">Each piece has its own price, added to the visit charge. <span class="tag">Sample names and prices</span></p></div>
+ <div class="spots" id="spots" role="group" aria-label="Piercing spot"></div>
+ <div class="metals" id="metals" role="group" aria-label="Metal"></div>
+ <div class="grid" id="grid" aria-live="polite"></div>
+ <p class="note">Pictures are computer-made sample artwork, not photos of stock. Piercing gun is offered for earlobes only; every other spot is done by needle.</p>
+</div></section>
+
+<section class="repair" id="repair">
+ <img src="assets/img/repair.webp" width="1400" height="1000" loading="lazy" alt="A broken gold chain on dark velvet, ready to be joined">
+ <div>
+  <p class="eyebrow">Repair, in front of you</p>
+  <h2>Your gold never<br>leaves <em>your sight.</em></h2>
+  <p class="lead">No handing it over a counter. No collecting it next week. Our representative opens the kit at your table and you watch every step, including the soldering.</p>
+  <ul>
+   <li><span>Broken chain soldering</span><b data-c="solder">₹349</b></li>
+   <li><span>Clasp, hook or lock change</span><b data-c="clasp">₹149</b></li>
+   <li><span>Mala or mangalsutra re-stringing</span><b data-c="string">₹199</b></li>
+   <li><span>Stone fixing and polishing</span><b data-c="stone">₹249</b></li>
+   <li><span>Gold cleaning</span><b data-c="cleanGold">₹299</b></li>
+   <li><span>Silver cleaning</span><b data-c="cleanSilver">₹199</b></li>
+  </ul>
+  <p class="note" style="color:rgba(247,242,234,.6)">Sample starting amounts. Gold or silver added during a repair would be extra, told to you before work begins.</p>
+ </div>
+</section>
+
+<section id="visit"><div class="wrap">
+ <p class="eyebrow">The visit</p>
+ <h2>From booking to <em>done.</em></h2>
+ <ol class="steps">
+  <li><h3>Book</h3><p>In the app, choose the service, piece, date and time.</p></li>
+  <li><h3>Confirm</h3><p>We confirm the slot with you on WhatsApp.</p></li>
+  <li><h3>We arrive</h3><p>You see the sealed or sterilised items before we start.</p></li>
+  <li><h3>Pay</h3><p>Pay at the visit, after the work is done.</p></li>
+ </ol>
+</div></section>
+
+<section class="safe"><div class="wrap">
+ <div><p class="eyebrow">Hygiene</p><h2>Clean, and you can <em>see</em> it.</h2></div>
+ <ul>
+  <li><strong>New sterile needle or stud</strong><span>A fresh single-use needle for needle piercing, or a fresh sterile stud for gun piercing.</span></li>
+  <li><strong>Sterilised jewellery and tools</strong><span>Gloves are worn for every visit.</span></li>
+  <li><strong>Trained piercer</strong><span>The person at your door is trained to pierce.</span></li>
+  <li><strong>Parents stay close</strong><span>Every child needs a parent or guardian present who agrees to the piercing.</span></li>
+ </ul>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+ <p class="eyebrow">Questions</p><h2 style="margin-bottom:30px">Before you <em>book.</em></h2>
+ <details><summary>From what age can a child be pierced?</summary><p>Any age, as long as a parent or guardian is present and agrees. Children are pierced on earlobes and nose only. For infants, please ask your doctor first.</p></details>
+ <details><summary>Gun or needle?</summary><p>For earlobes you choose. Cartilage, nose and body piercings are done with a new sterile needle.</p></details>
+ <details><summary>Where do you visit?</summary><p>Delhi, Gurugram, Noida, Ghaziabad and Faridabad. Send us your locality and we confirm.</p></details>
+ <details><summary>Who should wait before piercing?</summary><p>Tell us before booking if you have diabetes, a bleeding disorder, take blood thinners, are pregnant, have a skin infection or a metal allergy, or tend to form keloid scars. Please check with a doctor first.</p></details>
+ <details><summary>How do I pay?</summary><p>At the visit. Nothing is taken online.</p></details>
+</div></section>
+
+<section class="get"><div class="wrap">
+ <h2>Book your visit <em>in the app.</em></h2>
+ <p>Pick a date and time that suits you, in English or हिन्दी.</p>
+ <div class="cta">
+  <button class="btn store" data-store type="button"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path fill="#fff" d="M2 1.5 20 12 2 22.500Z"/></svg><span><small>Android</small><b>Download the app</b></span></button>
+  <a class="btn btn-gold" data-wa href="#"><svg width="20" height="20" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>WhatsApp us</a>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <p><b style="color:var(--ivory)">Urban Piercing</b><br>At-home piercing, cleaning and repair<br>Delhi NCR</p>
+ <p>WhatsApp number <span class="tag">to be added</span><br>Prices, names and pictures are samples.</p>
+</div><div class="giant" aria-hidden="true">Urban Piercing</div></footer>
+<a class="wa-ico float" data-wa href="#" aria-label="Chat on WhatsApp"><svg width="30" height="30" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg></a>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/data.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+  const D = UP.load(); let spot = "all", metal = "all", t;
+  const toast = m => { const e = $("#toast"); e.textContent = m; e.classList.add("on"); clearTimeout(t); t = setTimeout(() => e.classList.remove("on"), 3200); };
+  $$("[data-c]").forEach(e => e.textContent = UP.rs(D.charges[e.dataset.c]));
+  const chips = (box, map, cur, set) => {
+    box.innerHTML = [["all", ["All"]], ...Object.entries(map)].map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${v[0]}</button>`).join("");
+    box.onclick = e => { const b = e.target.closest("button"); if (!b) return; set(b.dataset.k); box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); };
+  };
+  const draw = () => {
+    const list = D.pieces.filter(p => p.on && (spot === "all" || p.spot === spot) && (metal === "all" || p.metal === metal));
+    $("#grid").innerHTML = list.map(p => `<article class="piece"><figure><img src="${UP.esc(UP.img(p, ""))}" width="720" height="720" loading="lazy" alt="${UP.esc(p.name)}"></figure><h3>${UP.esc(p.name)}</h3><p class="m">${UP.SPOTS[p.spot][0]} · ${UP.METALS[p.metal][0]}</p><p class="p">${UP.rs(p.price)}<span class="tag">Sample</span></p></article>`).join("") || `<p class="lead">No piece in this metal for this spot yet. Try “All”.</p>`;
+  };
+  $("#count").textContent = D.pieces.filter(p => p.on).length;
+  chips($("#spots"), UP.SPOTS, spot, v => spot = v); chips($("#metals"), UP.METALS, metal, v => metal = v); draw();
+  $$("[data-wa]").forEach(a => {
+    if (D.wa) { a.href = `https://wa.me/${D.wa}?text=${encodeURIComponent("Hi Urban Piercing, I would like to know more.")}`; a.target = "_blank"; a.rel = "noopener"; }
+    else a.onclick = e => { e.preventDefault(); toast("WhatsApp number not added yet"); };
+  });
+  $$("[data-store]").forEach(b => b.onclick = () => toast("The app is coming soon"));
+  const bar = $("#top-bar"), sc = () => bar.classList.toggle("solid", scrollY > 30); addEventListener("scroll", sc, { passive: true }); sc();
+})();
+</script>
+</body>
+</html>

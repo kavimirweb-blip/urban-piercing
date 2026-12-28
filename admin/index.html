@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Urban Piercing admin (demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+.bar{background:var(--wine);color:var(--ivory);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar b{font:600 24px var(--serif)}
+main{max-width:1100px;margin:auto;padding:22px 16px 80px}
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);border-radius:99px;padding:9px 18px;background:var(--paper);font-weight:600;font-size:13.5px}
+.tabs button[aria-pressed=true]{background:var(--wine);color:var(--ivory)}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;min-height:40px;width:100%;font-size:15px}
+input[type=checkbox]{width:18px;min-height:18px;height:18px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:start}
+.form label,.lab{font-size:12.5px;font-weight:700;display:block}
+.wide{grid-column:1/-1}
+.piece{display:grid;grid-template-columns:64px minmax(0,1.6fr) 110px 90px auto;gap:12px;align-items:center;font-size:14px}
+.piece img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.piece label,.form label.row,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pic{width:96px;height:96px;border-radius:10px;object-fit:cover;background:#eee;margin:6px 0}
+.up{display:inline-block;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-weight:700;font-size:13px;background:#fff}
+.up:focus-within{outline:2px solid var(--gold)}
+.up input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.small{border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-weight:700;font-size:13px;background:#fff}
+.del{color:#a3231f}
+.book{display:grid;grid-template-columns:1fr auto;gap:12px;font-size:14px;overflow-wrap:anywhere}
+.stats{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.stats div{flex:1;min-width:130px}
+.stats b{display:block;font:600 34px var(--serif)}
+.login{max-width:360px;margin:12vh auto;padding:0 16px;display:grid;gap:12px}
+.note{font-size:13px;color:var(--mute);margin-bottom:14px}
+h2{font-size:28px;margin:22px 0 10px}
+@media (max-width:700px){.piece{grid-template-columns:64px minmax(0,1fr) auto}.piece>label,.piece>b{grid-column:2}.book{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../assets/data.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), { esc, rs, SPOTS, METALS, STATUS } = UP;
+let tab = "bookings", edit = null, draft = null, search = "", t;
+let inside = sessionStorage.getItem("up1_admin") === "1" || /[?&]demo=1/.test(location.search);
+const toast = m => { const e = $("#toast"); e.textContent = m; e.classList.add("on"); clearTimeout(t); t = setTimeout(() => e.classList.remove("on"), 2800); };
+const keep = D => { const ok = UP.save(D); toast(ok ? "Saved" : "Not saved: browser storage is full. Remove some uploaded photos."); return ok; };
+const LABELS = { visit: "Home visit charge", cleanGold: "Gold cleaning (from)", cleanSilver: "Silver cleaning (from)", solder: "Chain soldering", clasp: "Clasp / hook / lock", string: "Re-stringing", stone: "Stone fixing and polish" };
+const CATS = { ear: ["Ear piercing", "p03"], cartilage: ["Cartilage", "p10"], nose: ["Nose", "p15"], body: ["Body", "p23"], kids: ["Kids", "p07"], clean: ["Cleaning", "p05"], repair: ["Repair", "repair"], all: ["All pieces", "p02"] };
+const opts = (map, v) => Object.entries(map).map(([k, x]) => `<option value="${k}" ${k === v ? "selected" : ""}>${x[0]}</option>`).join("");
+const upload = (key, label = "Upload photo") => `<label class="up">${label}<input type="file" accept="image/*" data-up="${key}"></label>`;
+
+/* shrink an upload so it fits in browser storage */
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const s = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .8));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); no(); };
+    im.src = url;
+  });
+}
+
+function bookings() {
+  const B = UP.bookings();
+  return `<div class="stats">${STATUS.slice(0, 5).map(s => `<div class="box">${s}<b>${B.filter(b => b.status === s).length}</b></div>`).join("")}</div>` + (B.map((b, i) => `<div class="box book"><div><b>${esc(b.id)}</b> · ${esc(b.what)}<br>${esc(b.date)} at ${esc(b.time)}<br>${esc(b.name)} · <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a><br>${esc(b.address)}, ${esc(b.city)}<br><b>${rs(b.total)}</b>${b.coupon ? " · " + esc(b.coupon) : ""}${b.code ? "<br>Start code: " + esc(b.code) : ""}</div><div style="display:grid;gap:8px;align-content:start;min-width:190px"><select data-st="${i}" aria-label="Status">${STATUS.map(s => `<option ${s === b.status ? "selected" : ""}>${s}</option>`).join("")}</select><input data-rep="${i}" value="${esc(b.rep || "")}" placeholder="Representative name" aria-label="Representative name"></div></div>`).join("") || `<p class="note">No bookings yet. Make one in the app on this same browser.</p>`);
+}
+function productForm() {
+  const p = draft, isNew = edit === "new";
+  return `<form class="box form" id="pf"><h2 class="wide" style="margin:0">${isNew ? "Add product" : "Edit product"}</h2>
+    <div class="wide"><span class="lab">Photo</span>${p.img || !isNew ? `<img class="pic" src="${esc(UP.img(p, "../"))}" alt="">` : ""}<div class="row">${upload("product", p.img ? "Change photo" : "Upload photo")}</div></div>
+    <label>Name (English)<input data-d="name" value="${esc(p.name)}" required></label>
+    <label>Name (Hindi)<input data-d="hi" value="${esc(p.hi)}"></label>
+    <label>Where it is pierced<select data-d="spot">${opts(SPOTS, p.spot)}</select></label>
+    <label>Metal<select data-d="metal">${opts(METALS, p.metal)}</select></label>
+    <label>Price (₹)<input data-d="price" type="number" min="1" value="${p.price || ""}" required></label>
+    <label class="row" style="margin-top:22px"><input type="checkbox" data-d="on" ${p.on ? "checked" : ""}> Show in app and website</label>
+    <label class="wide">Description (optional)<textarea data-d="desc" rows="2">${esc(p.desc || "")}</textarea></label>
+    <div class="row wide"><button class="btn btn-dark">${isNew ? "Add product" : "Save changes"}</button><button type="button" class="small" data-cancel>Cancel</button>${isNew ? "" : `<button type="button" class="small del" data-delete="${esc(p.id)}">Delete product</button>`}</div></form>`;
+}
+function products(D) {
+  if (edit) return productForm();
+  const list = D.pieces.filter(p => `${p.name} ${p.hi} ${p.spot} ${p.metal}`.toLowerCase().includes(search.toLowerCase()));
+  return `<div class="row" style="margin-bottom:14px"><button class="btn btn-dark" data-new>+ Add product</button><input id="find" placeholder="Search products" value="${esc(search)}" style="max-width:280px"></div>` +
+    (list.map(p => `<div class="box piece"><img src="${esc(UP.img(p, "../"))}" alt=""><div><b>${esc(p.name)}</b><br><span class="note">${SPOTS[p.spot][0]} · ${METALS[p.metal][0]}</span></div><b>${rs(p.price)}</b><label><input type="checkbox" data-show="${esc(p.id)}" ${p.on ? "checked" : ""}> Show</label><button class="small" data-edit="${esc(p.id)}">Edit</button></div>`).join("") || `<p class="note">No products match.</p>`);
+}
+function offers(D) {
+  return `<p class="note">These are the banners on the app home screen. The two that came with the app are samples: hide them unless you will really give them.</p>` + D.coupons.map((c, i) => `<div class="box form">
+    <div><span class="lab">Banner picture</span><img class="pic" src="${esc(c.img || `../assets/img/${["p03", "p15", "p07"][i % 3]}.webp`)}" alt="">${upload("offer:" + i)}</div>
+    <label>Code<input data-o="${i}" data-k="code" value="${esc(c.code)}"></label>
+    <label>Text (English)<input data-o="${i}" data-k="en" value="${esc(c.en)}"></label>
+    <label>Text (Hindi)<input data-o="${i}" data-k="hi" value="${esc(c.hi)}"></label>
+    <label>${c.pct ? "Percent off" : "Rupees off"}<input type="number" min="1" data-o="${i}" data-k="${c.pct ? "pct" : "flat"}" value="${c.pct || c.flat}"></label>
+    <div class="row"><label class="row"><input type="checkbox" data-o="${i}" data-k="on" ${c.on ? "checked" : ""}> Show in app</label><button class="small del" data-deloffer="${i}">Delete</button></div></div>`).join("") + `<button class="small" data-addoffer>+ Add offer</button>`;
+}
+function screens(D) {
+  return `<h2 style="margin-top:0">Welcome slides</h2><p class="note">Shown after the loading screen. Upload your own pictures (tall ones look best).</p>` + D.slides.map((s, i) => `<div class="box form"><div><span class="lab">Slide ${i + 1} picture</span><img class="pic" src="${esc(UP.img(s, "../"))}" alt="">${upload("slide:" + i)}</div>
+    <label>Heading (English)<input data-s="${i}" data-k="en" value="${esc(s.en)}"></label><label>Heading (Hindi)<input data-s="${i}" data-k="hi" value="${esc(s.hi)}"></label>
+    <label>Text (English)<textarea data-s="${i}" data-k="suben" rows="3">${esc(s.suben)}</textarea></label><label>Text (Hindi)<textarea data-s="${i}" data-k="subhi" rows="3">${esc(s.subhi)}</textarea></label></div>`).join("") +
+    `<h2>Category pictures</h2><div class="box form">${Object.entries(CATS).map(([k, c]) => `<div><span class="lab">${c[0]}</span><img class="pic" src="${esc(D.catImg[k] || `../assets/img/${c[1]}.webp`)}" alt="">${upload("cat:" + k)}</div>`).join("")}</div>`;
+}
+function settings(D) {
+  return `<div class="box form">${Object.entries(LABELS).map(([k, l]) => `<label>${l} (₹)<input type="number" min="0" data-c="${k}" value="${D.charges[k]}"></label>`).join("")}<label>WhatsApp number with 91<input data-wa inputmode="numeric" placeholder="91XXXXXXXXXX" value="${esc(D.wa)}"></label></div><button class="small del" data-reset>Reset everything to sample data</button>`;
+}
+function render() {
+  if (!inside) { $("#app").innerHTML = `<form class="login" id="login"><h1>Admin</h1><p class="note">Demo sign-in: password <b>demo</b>. This is not real security.</p><input type="password" id="pw" aria-label="Password" placeholder="Password"><button class="btn btn-dark">Sign in</button></form>`; return; }
+  const D = UP.load();
+  const body = { bookings: () => bookings(), products: () => products(D), offers: () => offers(D), screens: () => screens(D), settings: () => settings(D) }[tab]();
+  const y = scrollY;
+  $("#app").innerHTML = `<div class="bar"><b>Urban Piercing admin</b><span><a href="../prototype.html">App preview</a> · <a href="../">Website</a> · <a href="../partner/">Representative</a></span></div><main><p class="note">Demo admin: changes, uploads and bookings are saved in this browser only. A live version needs a server so all phones share them.</p><div class="tabs">${[["bookings", "Bookings"], ["products", `Products (${D.pieces.length})`], ["offers", "Offers"], ["screens", "App screens"], ["settings", "Charges and number"]].map(([k, l]) => `<button data-t="${k}" aria-pressed="${k === tab}">${l}</button>`).join("")}</div>${body}</main>`;
+  scrollTo(0, y);
+}
+const open = (id, p) => { edit = id; draft = p; render(); scrollTo(0, 0); };
+const close = () => { edit = draft = null; render(); };
+
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  if (e.target.id === "login") { if ($("#pw").value === "demo") { inside = true; sessionStorage.setItem("up1_admin", "1"); render(); } else toast("Wrong password"); return; }
+  const p = { ...draft, name: draft.name.trim(), price: Math.round(+draft.price) || 0 };
+  if (!p.name || p.price < 1) return toast("Enter a name and a price");
+  if (edit === "new" && !p.img) return toast("Upload a photo of the product");
+  const D = UP.load(), i = D.pieces.findIndex(x => x.id === p.id);
+  D.pieces = i > -1 ? D.pieces.map(x => x.id === p.id ? p : x) : [p, ...D.pieces];
+  if (keep(D)) close();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.t) { tab = d.t; edit = draft = null; render(); }
+  if ("new" in d) open("new", { id: "c" + Date.now().toString(36), name: "", hi: "", spot: "lobe", metal: "gold", price: "", on: true, desc: "" });
+  if (d.edit) open(d.edit, { ...UP.load().pieces.find(p => p.id === d.edit) });
+  if ("cancel" in d) close();
+  if (d.delete && confirm("Delete this product? Past bookings keep its name.")) { const D = UP.load(); D.pieces = D.pieces.filter(p => p.id !== d.delete); if (keep(D)) close(); }
+  if ("addoffer" in d) { const D = UP.load(); D.coupons = [...D.coupons, { code: "NEW" + Date.now().toString(36).slice(-4).toUpperCase(), en: "New offer", hi: "नया ऑफ़र", pct: 0, max: 0, flat: 100, min: 0, first: false, on: false }]; keep(D); render(); }
+  if (d.deloffer && confirm("Delete this offer?")) { const D = UP.load(); D.coupons = D.coupons.filter((c, i) => i !== +d.deloffer); keep(D); render(); }
+  if ("reset" in d && confirm("Reset products, photos, offers, slides, charges and number to the sample values? Your uploads will be lost.")) { UP.reset(); render(); }
+});
+document.addEventListener("input", e => {
+  const d = e.target.dataset;
+  if (d.d && draft) draft[d.d] = e.target.type === "checkbox" ? e.target.checked : e.target.value;
+  if (e.target.id === "find") { search = e.target.value; render(); const f = $("#find"); f.focus(); f.setSelectionRange(search.length, search.length); }
+});
+document.addEventListener("change", async e => {
+  const el = e.target, d = el.dataset, v = el.value, D = UP.load();
+  if (d.up) {
+    const file = el.files[0]; if (!file) return;
+    let url; try { url = await shrink(file); } catch (x) { return toast("That file is not a picture"); }
+    const [kind, key] = d.up.split(":");
+    if (kind === "product") { draft.img = url; return render(); }
+    const now = UP.load();
+    if (kind === "slide") now.slides = now.slides.map((s, i) => i === +key ? { ...s, img: url } : s);
+    if (kind === "offer") now.coupons = now.coupons.map((c, i) => i === +key ? { ...c, img: url } : c);
+    if (kind === "cat") now.catImg = { ...now.catImg, [key]: url };
+    keep(now); return render();
+  }
+  if (d.st !== undefined) { const B = UP.bookings(); B[d.st].status = v; UP.saveBookings(B); render(); return toast("Status saved"); }
+  if (d.rep !== undefined) { const B = UP.bookings(); B[d.rep].rep = v.trim(); UP.saveBookings(B); return toast("Saved"); }
+  if (d.show) { D.pieces = D.pieces.map(p => p.id === d.show ? { ...p, on: el.checked } : p); return keep(D); }
+  if (d.o !== undefined) {
+    const k = d.k, val = k === "on" ? el.checked : k === "pct" || k === "flat" ? Math.max(1, Math.min(+v || 1, k === "pct" ? 90 : 100000)) : k === "code" ? v.toUpperCase().replace(/[^A-Z0-9]/g, "") : v;
+    if (k === "code" && (!val || D.coupons.some((c, i) => c.code === val && i !== +d.o))) { toast("Each offer needs its own code"); return render(); }
+    D.coupons = D.coupons.map((c, i) => i === +d.o ? { ...c, [k]: val } : c); return keep(D);
+  }
+  if (d.s !== undefined) { D.slides = D.slides.map((s, i) => i === +d.s ? { ...s, [d.k]: v } : s); return keep(D); }
+  if (d.c) { D.charges = { ...D.charges, [d.c]: Math.max(0, +v || 0) }; return keep(D); }
+  if (d.wa !== undefined) { let n = v.replace(/\D/g, ""); if (n.length === 10) n = "91" + n; D.wa = el.value = n; return keep(D); }
+});
+addEventListener("storage", () => { if (!edit && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) render(); });
+render();
+})();
+</script>
+</body>
+</html>
